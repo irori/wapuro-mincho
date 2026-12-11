@@ -44,6 +44,7 @@ def create_ufo(jiskan, limit=None):
         japanese_name_record(4, u'ワープロ明朝'),
     ]
     ufo.info.openTypeOS2Type = []  # installable
+    ufo.info.openTypeOS2CodePageRanges = [17]  # JIS/Japan (CP932)
 
     jiskan.set_ufo_metrics(ufo.info)
 
@@ -81,7 +82,13 @@ def create_ufo(jiskan, limit=None):
         if limit and count >= limit:
             break
 
-    features = ''
+    features = (
+        'languagesystem DFLT dflt;\n'
+        'languagesystem kana dflt;\n'
+        'languagesystem kana JAN ;\n'
+        'languagesystem hani dflt;\n'
+        'languagesystem hani JAN ;\n'
+    )
     if len(ccmp_feature) > 0:
         features += 'feature ccmp {\n' + '\n'.join(ccmp_feature) + '\n} ccmp;\n'
     if len(vert_feature) > 0:

@@ -31,6 +31,7 @@ class ConverterTest(unittest.TestCase):
             self.assertEqual(name.platEncID, 1)
             actual.append((name.langID, name.nameID, name.toUnicode()))
         self.assertEqual(expected, actual)
+        self.assertEqual(otf['OS/2'].getCodePageRanges(), {17})
 
     def test_h2x_name_table(self):
         expected = [
@@ -61,6 +62,7 @@ class ConverterTest(unittest.TestCase):
             self.assertEqual(name.platEncID, 1)
             actual.append((name.langID, name.nameID, name.toUnicode()))
         self.assertEqual(expected, actual)
+        self.assertEqual(otf['OS/2'].getCodePageRanges(), {17})
 
     def test_v2x_name_table(self):
         expected = [
@@ -91,6 +93,14 @@ class ConverterTest(unittest.TestCase):
             self.assertEqual(name.platEncID, 1)
             actual.append((name.langID, name.nameID, name.toUnicode()))
         self.assertEqual(expected, actual)
+        self.assertEqual(otf['OS/2'].getCodePageRanges(), {17})
+
+    def test_gsub_scripts(self):
+        jiskan = Jiskan24(['bdf/jiskan24-2003-1.bdf'])
+        ufo = convert.create_ufo(jiskan, limit=100)
+        ttf = convert.compile(ufo, 'out.ttf')
+        scripts = {s.ScriptTag for s in ttf['GSUB'].table.ScriptList.ScriptRecord}
+        self.assertEqual(scripts, {'DFLT', 'kana', 'hani'})
 
 
 if __name__ == '__main__':

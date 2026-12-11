@@ -17,7 +17,7 @@ Install the dependent libraries with `pip`, and run `build.sh`.
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-./build.sh otf
+./build.sh ttf
 ```
 
 # License

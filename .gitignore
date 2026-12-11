@@ -1,5 +1,6 @@
 *.pyc
 .venv/
 dist/*.otf
+dist/*.ttf
 dist/*.woff2
 site/catalog.html

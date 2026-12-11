@@ -10,11 +10,11 @@ jiskan24 をベースに、ワープロ専用機風のの拡大処理を再現�
 
 --------------------------- --------------------------------------
 README.txt                  このファイル
-wapuro-mincho.otf           ワープロ明朝 全角 OpenTypeフォント
+wapuro-mincho.ttf           ワープロ明朝 全角 TrueTypeフォント
 wapuro-mincho.woff2         ワープロ明朝 全角 Webフォント
-wapuro-mincho-yoko2x.otf    ワープロ明朝 横倍角 OpenTypeフォント
+wapuro-mincho-yoko2x.ttf    ワープロ明朝 横倍角 TrueTypeフォント
 wapuro-mincho-yoko2x.woff2  ワープロ明朝 横倍角 Webフォント
-wapuro-mincho-tate2x.otf    ワープロ明朝 縦倍角 OpenTypeフォント
+wapuro-mincho-tate2x.ttf    ワープロ明朝 縦倍角 TrueTypeフォント
 wapuro-mincho-tate2x.woff2  ワープロ明朝 縦倍角 Webフォント
 --------------------------- --------------------------------------
 
