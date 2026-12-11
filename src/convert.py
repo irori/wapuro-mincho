@@ -47,8 +47,8 @@ def create_ufo(jiskan, limit=None):
 
     jiskan.set_ufo_metrics(ufo.info)
 
+    ccmp_feature = []
     vert_feature = []
-    liga_feature = []
 
     count = 0
     for g in jiskan.glyphs():
@@ -58,7 +58,7 @@ def create_ufo(jiskan, limit=None):
             ufo_glyph.unicodes = jisx0213.variants(ord(g.unicode))
         else:
             glyph_seq = jiskan.codeconv.decompose(g.unicode)
-            liga_feature.append(' sub %s by %s;' % (glyph_seq, g.name()))
+            ccmp_feature.append(' sub %s by %s;' % (glyph_seq, g.name()))
 
         ufo_glyph.width = jiskan.width
         ufo_glyph.height = jiskan.ascent - jiskan.descent
@@ -73,7 +73,7 @@ def create_ufo(jiskan, limit=None):
             vert_feature.append(' sub %s by %s;' % (g.name(), vg.name()))
 
         if g.unicode == '\u309c':  # KATAKANA-HIRAGANA SEMI-VOICED SOUND MARK
-            # Add COMBINING KATAKANA-HIRAGANA SEMI-VOICED SOUND MARK which is used in ligatures.
+            # Add COMBINING KATAKANA-HIRAGANA SEMI-VOICED SOUND MARK which is used in ccmp.
             u309a = ufo.insertGlyph(ufo_glyph, 'u309A')
             u309a.unicode = 0x309a
 
@@ -82,10 +82,10 @@ def create_ufo(jiskan, limit=None):
             break
 
     features = ''
+    if len(ccmp_feature) > 0:
+        features += 'feature ccmp {\n' + '\n'.join(ccmp_feature) + '\n} ccmp;\n'
     if len(vert_feature) > 0:
         features += 'feature vert {\n' + '\n'.join(vert_feature) + '\n} vert;\n'
-    if len(liga_feature) > 0:
-        features += 'feature liga {\n' + '\n'.join(liga_feature) + '\n} liga;\n'
     ufo.features.text = features
 
     print('%d glyphs converted' % count)
